@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Quiz Generator</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+    <h1>📝 Quiz Generator</h1>
+    
+    <!-- My Documents Section -->
+    <div id="myDocumentsSection">
+        <h2>My Documents</h2>
+        <button onclick="loadMyDocuments()">Load My Documents</button>
+        <div id="documentsList"></div>
+    </div>
+    
+    <!-- Step 1: Upload Document -->
+    <div id="uploadSection">
+        <h2>Step 1: Upload New Document</h2>
+        <input type="file" id="fileInput" accept=".pdf,.txt">
+        <button onclick="uploadFile()">Upload Document</button>
+        <div id="uploadStatus"></div>
+    </div>
+    
+    <!-- Step 2: Generate Quiz -->
+    <div id="quizGenSection" style="display: none;">
+        <h2>Step 2: Generate Quiz</h2>
+        <label>Number of questions: 
+            <select id="numQuestions">
+                <option value="3">3 Questions</option>
+                <option value="5" selected>5 Questions</option>
+                <option value="10">10 Questions</option>
+            </select>
+        </label>
+        <br>
+        <label>Difficulty: 
+            <select id="difficulty">
+                <option value="easy">Easy</option>
+                <option value="medium" selected>Medium</option>
+                <option value="hard">Hard</option>
+            </select>
+        </label>
+        <br>
+        <button onclick="generateQuiz()">Generate Quiz</button>
+        <div id="quizGenStatus"></div>
+    </div>
+    
+    <!-- Step 3: Take Quiz -->
+    <div id="quizSection" style="display: none;">
+        <h2>Step 3: Answer Questions</h2>
+        <div id="quizQuestions"></div>
+        <button onclick="submitQuiz()" id="submitBtn">Submit Answers</button>
+    </div>
+    
+    <!-- Step 4: Results -->
+    <div id="resultsSection" style="display: none;">
+        <h2>📊 Results</h2>
+        <div id="resultsDisplay"></div>
+        <button onclick="resetQuiz()">Start New Quiz</button>
+    </div>
+
+    <!-- Firebase SDKs -->
+    <script src="https://www.gstatic.com/firebasejs/9.22.0/firebase-app-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/9.22.0/firebase-auth-compat.js"></script>
+    
+    <!-- Firebase Config -->
+    <script src="{{ url_for('static', filename='js/firebase-config.js') }}"></script>
+    
+    <!-- Main App JS -->
+    <script src="{{ url_for('static', filename='js/main.js') }}"></script>
+</body>
+</html>

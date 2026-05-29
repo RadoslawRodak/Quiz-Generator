@@ -1,0 +1,22 @@
+{
+	"name": "AIAP Project Dev Container",
+	"image": "mcr.microsoft.com/devcontainers/python:latest",
+	"features": {
+		"ghcr.io/devcontainers/features/git:1": {},
+		"ghcr.io/devcontainers/features/github-cli:1": {},
+		"ghcr.io/devcontainers/features/node:1": {
+			"version": "latest"
+		}
+	},
+	"customizations": {
+		"vscode": {
+			"extensions": [
+				"bierner.markdown-mermaid",
+				"github.copilot@prerelease",
+				"github.copilot-chat@prerelease",
+				"ms-python.python"
+			]
+		}
+	},
+	"postCreateCommand": "pip install --upgrade pip && pip install -r requirements.txt || true && npm -v && node -v && npm i -g npm@latest"
+}

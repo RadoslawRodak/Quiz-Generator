@@ -1,0 +1,11 @@
+flask==3.0.0
+flask-cors==4.0.0
+python-dotenv==1.0.0
+pypdf==3.17.4
+firebase-admin==6.3.0
+groq==0.4.1
+
+# RAG Dependencies (FAISS-based, Python 3.14 compatible)
+sentence-transformers==3.3.1
+faiss-cpu==1.9.0.post1
+numpy==2.2.1

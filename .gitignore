@@ -1,0 +1,27 @@
+# Python
+__pycache__/
+*.py[cod]
+venv/
+env/
+
+# Environment variables
+.env
+
+# Data
+data/uploads/*
+data/vectorstore/*
+!data/uploads/.gitkeep
+!data/vectorstore/.gitkeep
+
+# Streamlit
+.streamlit/secrets.toml
+
+# Firebase
+serviceAccountKey.json
+
+# IDEs
+.vscode/
+.idea/
+
+# OS
+.DS_Store
